@@ -30,10 +30,10 @@
     "version-packages": "changeset version && pnpm install --lockfile-only"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@changesets/changelog-github": "^1.0.1",
-    "@changesets/cli": "^3.0.3",
-    "@types/node": "^24.19.2",
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^3.2.7",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0",

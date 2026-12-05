@@ -17,7 +17,7 @@
   "dependencies": {
     "@umx-bot/plugin-sdk": "workspace:*",
     "@umx-bot/plugin-sdk-qq": "workspace:*",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/ws": "^8.18.2"
