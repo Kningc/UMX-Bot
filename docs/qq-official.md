@@ -14,7 +14,7 @@ QQ 群聊**；频道、子频道、频道私信及其成员/身份组/论坛等�
 | QQ 事件 | 插件看到的事件 | 前提 |
 | --- | --- | --- |
 | `C2C_MESSAGE_CREATE` | `message.created`（`scope: "direct"`） | 默认 |
-| `GROUP_AT_MESSAGE_CREATE` | `message.created`（`scope: "group"`，`botMentioned: true`） | 默认 |
+| `GROUP_AT_MESSAGE_CREATE` | `message.created`（`scope: "group"`，单独 @ 机器人时 `botMentioned: true`） | 默认 |
 | `GROUP_MESSAGE_CREATE` | `message.created`（群内全部消息） | `QQ_RECEIVE_ALL_GROUP_MESSAGES=true` 且已获权限 |
 | `FRIEND_ADD`、`FRIEND_DEL` | `contact.added`、`contact.removed` | 默认 |
 | `GROUP_ADD_ROBOT`、`GROUP_DEL_ROBOT` | `bot.conversation.joined`、`bot.conversation.left` | 默认 |
@@ -23,7 +23,8 @@ QQ 群聊**；频道、子频道、频道私信及其成员/身份组/论坛等�
 | 其他 | `platform.event`，不会静默丢弃 | — |
 
 完整事件信封（含外层 `event_id`）保留在 `IncomingMessage.raw` 中。引用消息映射到
-`message.quote`，`@全体成员` 不算 @ 机器人。
+`message.quote`。`@全体成员` 不算 @ 机器人（即使平台标记了 `is_you`），除非消息里还单独
+@ 了机器人。
 
 ## 发送能力
 

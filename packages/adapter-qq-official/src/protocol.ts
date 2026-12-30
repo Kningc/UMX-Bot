@@ -36,6 +36,11 @@ export interface QqAuthor {
   is_you?: boolean;
 }
 
+export interface QqMention extends QqAuthor {
+  /** `all` is @全体成员; `single` names one member. */
+  scope?: "all" | "single";
+}
+
 export interface QqMessage {
   id?: string;
   msg_seq?: number;
@@ -44,7 +49,7 @@ export interface QqMessage {
   timestamp?: string;
   author?: QqAuthor;
   attachments?: QqAttachment[];
-  mentions?: QqAuthor[];
+  mentions?: QqMention[];
   message_type?: number;
   msg_elements?: QqMessageElement[];
 }

@@ -8,6 +8,7 @@ import type {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ListableMemoryStore } from "./fixtures/listable-memory-store.js";
 import { QqOfficialAdapter } from "./index.js";
+import { mapIncomingMessage } from "./mapping/incoming-message.js";
 
 class AdapterTestLogger implements Logger {
   public debug(): void {}
@@ -1518,6 +1519,49 @@ describe("QqOfficialAdapter gateway lifecycle", () => {
       botMentioned: true,
       mentions: [{ id: "bot-openid_123", name: "UMX Bot" }]
     });
+  });
+
+  it.each([
+    {
+      name: "at-all marked by scope",
+      mentions: [{ scope: "all", is_you: true }],
+      botMentioned: false
+    },
+    {
+      name: "at-all marked by id",
+      mentions: [{ id: "all", nickname: "全体成员", is_you: true }],
+      botMentioned: false
+    },
+    {
+      name: "at-all together with an explicit bot mention",
+      mentions: [
+        { scope: "all", is_you: true },
+        { scope: "single", member_openid: "bot-openid_123", is_you: true }
+      ],
+      botMentioned: true
+    }
+  ])("resolves botMentioned for $name", ({ mentions, botMentioned }) => {
+    for (const event of [
+      "GROUP_AT_MESSAGE_CREATE",
+      "GROUP_MESSAGE_CREATE"
+    ] as const) {
+      const mapped = mapIncomingMessage(
+        {
+          op: 0,
+          t: event,
+          d: {
+            id: "message-at-all",
+            content: "@全体成员",
+            group_openid: "group-1",
+            author: { member_openid: "user-1" },
+            mentions
+          }
+        },
+        event,
+        { platform: "qq-official" }
+      );
+      expect(mapped).toMatchObject({ ok: true, message: { botMentioned } });
+    }
   });
 
   it("exposes quoted message content to plugins", async () => {
