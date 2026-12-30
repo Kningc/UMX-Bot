@@ -4,6 +4,7 @@ import {
   mapQqAttachments,
   parseQqTimestamp,
   QQ_MESSAGE_TYPE_QUOTE,
+  type QqMention,
   type QqMessage
 } from "../protocol.js";
 
@@ -77,8 +78,7 @@ export function mapIncomingMessage(
           }
         }
       : {}),
-    botMentioned:
-      source.mentions?.some((mention) => mention.is_you === true) === true,
+    botMentioned: source.mentions?.some(isBotMention) === true,
     timestamp: parseQqTimestamp(source.timestamp),
     raw: payload
   };
@@ -89,6 +89,16 @@ export function mapIncomingMessage(
     // `msg_seq` distinguishes the repeats QQ sends for one logical message.
     deduplicationKey: `${source.id}:${source.msg_seq ?? 0}`
   };
+}
+
+/**
+ * True when a mention names the bot itself. @全体成员 covers the bot too, so
+ * its entry can carry `is_you`; it is still not addressed to the bot.
+ */
+function isBotMention(mention: QqMention): boolean {
+  return (
+    mention.is_you === true && mention.scope !== "all" && mention.id !== "all"
+  );
 }
 
 export function normalizeRole(role: string | undefined): MemberRole {
